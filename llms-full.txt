@@ -38,7 +38,7 @@ Main theme: understand AI models from the inside, so they can be made smaller, c
 
 ## Tools and data
 
-- AI Model Explorer (web, MIT): paste any Hugging Face model id to see its structure, memory and language tax before downloading. Thai and English. https://joessattes.github.io/ai-model-explorer/
+- AI Model Explorer (web, MIT): paste any Hugging Face model id to see its structure, memory, language tax and a serve plan for vLLM / vLLM-Omni (stages, bytes on each edge, GPU placement, which stage everyone waits on, looped models such as NVIDIA Dory) before downloading. Thai and English. https://joessattes.github.io/ai-model-explorer/
 - Python package: pip install ai-model-explorer. https://pypi.org/project/ai-model-explorer/
 - Datasets on Hugging Face (census and vocabulary-tax tables MIT, text corpus Apache-2.0): https://huggingface.co/JoesSattes and https://huggingface.co/datasets/JoesSattes/ai-vocabulary-tax
 - Code: https://github.com/JoesSattes
@@ -47,6 +47,7 @@ Main theme: understand AI models from the inside, so they can be made smaller, c
 
 - The Vocabulary Tax (L2, L4, in progress): trim vocabulary rows a user's languages never need, with a certificate that bounds the damage.
 - Hub Census (L1, in progress): architecture of 12,974 public models, read from manifests alone, released as open data.
+- Serve plan (L1, L2, in progress): from a model's weights, plan how to serve it with vLLM or vLLM-Omni: stages, bytes on each edge, GPU placement and which stage everyone waits on; looped models such as NVIDIA Dory included. Part of AI Model Explorer (web and `ai-model-explorer serve-plan`).
 - Optimized multimodal on-app AI for HCI (L2, L3, in progress): a multimodal model compressed to run entirely inside an app for Thai, English and Chinese users; the base for the lab's human-AI interaction studies.
 - Living with on-device AI (L3, planned 2027): how people use, trust, correct and stop an assistant that keeps their data on the device, through text, voice and images.
 - SEA tax table (L4, planned 2027): a living table of what Thai, Vietnamese, Khmer and other languages pay in each new open model.
@@ -54,7 +55,7 @@ Main theme: understand AI models from the inside, so they can be made smaller, c
 ## Events
 
 - AI Expo Thailand 2026, workshop "Squeeze Until It Breaks: A Hands-On Edge Inference Contest". Saturday 7 November 2026, 14:00-15:00, Day 3, Builder Stage, IMPACT Challenger Hall 1, Muang Thong Thani. A Kaggle contest: open a Thai speech model part by part in AI Model Explorer, then compress it for the device until it breaks. First of a series for Thai developers. https://aiexpothailand.com/agenda/?day=3&stage=builder Thank you, K. Natdhanai Praneenatthavee (Founder, Siam Inference), for the invitation and the opportunity.
-- Siam Inference Thailand, talk "Pass the Pointer, Not the Payload: Serving Any-to-Any Models at Scale" (vLLM-Omni stage graphs and OmniConnector). Thursday 3 December 2026, 17:00-21:00, Cleverse, Rama 9, Bangkok, and online. https://vllmbangkok.com/en/events/siam-inference-thailand-2026-12/ Thank you, K. Natdhanai Praneenatthavee (Founder, Siam Inference), for the invitation and the opportunity.
+- Siam Inference Thailand, talk "Pass the Pointer, Not the Payload: Serving Any-to-Any Models at Scale" (vLLM-Omni stage graphs and OmniConnector): size decides where a stage sits, loop count decides who waits; in Qwen3-Omni the Talker holds 9% of the weights yet runs 3.6x the decode steps of the Thinker. Live demo of the Serve plan in AI Model Explorer. Thursday 3 December 2026, 17:00-21:00, Cleverse, Rama 9, Bangkok, and online. https://vllmbangkok.com/en/events/siam-inference-thailand-2026-12/ Thank you, K. Natdhanai Praneenatthavee (Founder, Siam Inference), for the invitation and the opportunity.
 
 ## Join as a researcher
 
@@ -200,6 +201,9 @@ Remove vocabulary rows a user's languages never need, with a certificate that bo
 ACTIVE · L1
 Hub Census
 The architecture of 12,974 public models, read from manifests alone and released as open data.
+ACTIVE · L1 · L2
+Serve plan: from anatomy to serving
+Read a model's weights and plan how to serve it: the vLLM or vLLM-Omni stages it splits into, what crosses each edge and how many bytes, where each stage sits on the GPUs, and which stage everyone waits on. Looped models such as NVIDIA Dory included.
 IN PROGRESS · L2 · L3
 Optimized multimodal on-app AI for HCI
 A multimodal model compressed to run entirely inside an app for Thai, English and Chinese users. It is the base for our human–AI interaction studies.
@@ -226,12 +230,12 @@ Tools & data
 Use what we use
 WEB TOOL
 AI Model Explorer
-Paste any Hugging Face model. See its architecture, memory and language tax before you download it. TH / EN.
+Paste any Hugging Face model. See its architecture, memory, language tax and how to serve it with vLLM or vLLM-Omni, before you download it. TH / EN.
 Open the Explorer →
 PYTHON PACKAGE
 ai-model-explorer
 $ pip install ai-model-explorer
-The same readers and the trim certificate, scriptable for your own models.
+The same readers, the trim certificate and the serve plan, scriptable for your own models.
 OPEN DATA
 3 datasets on Hugging Face
 The Hub census, its corpus and the per-model vocabulary tax, ready to load.
@@ -263,7 +267,7 @@ Where to meet the lab
 SIAM INFERENCE THAILAND · TALK
 Thu 3 Dec 2026 · 17:00–21:00 · Cleverse, Rama 9 and online
 Pass the Pointer, Not the Payload: Serving Any-to-Any Models at Scale
-vLLM-Omni stage graphs and OmniConnector, with a live Model Explorer demo. Free to attend, onsite or online.
+Size decides where a stage sits; loop count decides who waits. In Qwen3-Omni the Talker holds 9% of the weights yet runs 3.6× the decode steps of the Thinker. With a live demo of the new Serve plan in AI Model Explorer. Free to attend, onsite or online.
 Thank you, K. Natdhanai Praneenatthavee (Founder, Siam Inference), for the invitation and the opportunity.
 Event page ↗
 AI EXPO THAILAND 2026 · WORKSHOP
@@ -557,6 +561,9 @@ The Vocabulary Tax
 กำลังดำเนินการ · L1
 Hub Census
 โครงสร้างของโมเดลสาธารณะ 12,974 ตัว อ่านจาก manifest อย่างเดียว และเปิดเป็นข้อมูลสาธารณะ
+กำลังดำเนินการ · L1 · L2
+Serve plan: จากกายวิภาคสู่การเสิร์ฟ
+อ่าน weight ของโมเดลแล้ววางแผนการเสิร์ฟ: แบ่งเป็น stage ของ vLLM หรือ vLLM-Omni ได้กี่ส่วน อะไรวิ่งข้ามแต่ละเส้นและหนักกี่ไบต์ แต่ละ stage ควรอยู่บน GPU ไหน และ stage ไหนที่ทุกคนต้องรอ รวมถึงโมเดลแบบวนลูปอย่าง NVIDIA Dory
 อยู่ระหว่างทำ · L2 · L3
 AI มัลติโมดัลที่รันในแอป เพื่องาน HCI
 ย่อโมเดลมัลติโมดัลให้รันในแอปได้ทั้งหมด สำหรับผู้ใช้ภาษาไทย อังกฤษ และจีน เป็นฐานของงานวิจัยด้านปฏิสัมพันธ์ระหว่างคนกับ AI ของเรา
@@ -583,12 +590,12 @@ SSRN
 ใช้สิ่งที่เราใช้
 เว็บทูล
 AI Model Explorer
-วางชื่อโมเดลจาก Hugging Face ตัวไหนก็ได้ ดูโครงสร้าง หน่วยความจำ และภาษีภาษาได้ก่อนดาวน์โหลด รองรับไทย / อังกฤษ
+วางชื่อโมเดลจาก Hugging Face ตัวไหนก็ได้ ดูโครงสร้าง หน่วยความจำ ภาษีภาษา และวิธีเสิร์ฟด้วย vLLM หรือ vLLM-Omni ได้ก่อนดาวน์โหลด รองรับไทย / อังกฤษ
 เปิด Explorer →
 แพ็กเกจ Python
 ai-model-explorer
 $ pip install ai-model-explorer
-ตัวอ่านโมเดลและใบรับรองการตัดชุดเดียวกัน เขียนสคริปต์ใช้กับโมเดลของคุณเองได้
+ตัวอ่านโมเดล ใบรับรองการตัด และแผนเสิร์ฟชุดเดียวกัน เขียนสคริปต์ใช้กับโมเดลของคุณเองได้
 ข้อมูลเปิด
 ชุดข้อมูล 3 ชุดบน Hugging Face
 สำมะโน Hub คลังข้อความ และภาษีคำศัพท์รายโมเดล โหลดใช้ได้ทันที
@@ -620,7 +627,7 @@ $ pip install ai-model-explorer
 SIAM INFERENCE THAILAND · ทอล์ก
 พฤ. 3 ธ.ค. 2026 · 17:00–21:00 · Cleverse พระราม 9 และออนไลน์
 Pass the Pointer, Not the Payload: Serving Any-to-Any Models at Scale
-stage graph และ OmniConnector ของ vLLM-Omni พร้อมเดโม Model Explorer สด เข้าร่วมฟรี ทั้งที่งานและออนไลน์
+ขนาดบอกว่า stage ควรอยู่ที่ไหน จำนวนรอบบอกว่าใครรอใคร ใน Qwen3-Omni ตัว Talker มี weight แค่ 9% แต่วน decode มากกว่า Thinker 3.6 เท่า พร้อมเดโม Serve plan ตัวใหม่ใน AI Model Explorer สด ๆ เข้าร่วมฟรี ทั้งที่งานและออนไลน์
 ขอบคุณคุณ Natdhanai Praneenatthavee (Founder, Siam Inference) สำหรับคำเชิญและโอกาสครั้งนี้
 หน้างาน ↗
 AI EXPO THAILAND 2026 · เวิร์กช็อป

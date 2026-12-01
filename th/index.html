@@ -488,6 +488,7 @@ a:hover .ar,a:focus-visible .ar,.tile:hover .ar{transform:translateX(3px)}
 <div class="grid g3">
 <article class="tile"><span class="status s-active">กำลังดำเนินการ · L2 · L4</span><h3>The Vocabulary Tax</h3><p>ตัดแถว vocabulary ที่ภาษาของผู้ใช้ไม่จำเป็นต้องใช้ พร้อมใบรับรองที่บอกขอบเขตความเสียหายก่อนปล่อยใช้งาน</p></article>
 <article class="tile"><span class="status s-active">กำลังดำเนินการ · L1</span><h3>Hub Census</h3><p>โครงสร้างของโมเดลสาธารณะ 12,974 ตัว อ่านจาก manifest อย่างเดียว และเปิดเป็นข้อมูลสาธารณะ</p></article>
+<article class="tile"><span class="status s-active">กำลังดำเนินการ · L1 · L2</span><h3>Serve plan: จากกายวิภาคสู่การเสิร์ฟ</h3><p>อ่าน weight ของโมเดลแล้ววางแผนการเสิร์ฟ: แบ่งเป็น stage ของ vLLM หรือ vLLM-Omni ได้กี่ส่วน อะไรวิ่งข้ามแต่ละเส้นและหนักกี่ไบต์ แต่ละ stage ควรอยู่บน GPU ไหน และ stage ไหนที่ทุกคนต้องรอ รวมถึงโมเดลแบบวนลูปอย่าง NVIDIA Dory</p></article>
 <article class="tile"><span class="status s-prog">อยู่ระหว่างทำ · L2 · L3</span><h3>AI มัลติโมดัลที่รันในแอป เพื่องาน HCI</h3><p>ย่อโมเดลมัลติโมดัลให้รันในแอปได้ทั้งหมด สำหรับผู้ใช้ภาษาไทย อังกฤษ และจีน เป็นฐานของงานวิจัยด้านปฏิสัมพันธ์ระหว่างคนกับ AI ของเรา</p></article>
 <article class="tile"><span class="status s-plan">วางแผนปี 2027 · L3</span><h3>อยู่ร่วมกับ AI บนอุปกรณ์</h3><p>คนใช้ ไว้ใจ แก้ไข และสั่งหยุดผู้ช่วยที่เก็บข้อมูลไว้บนเครื่องอย่างไร ทั้งผ่านข้อความ เสียง และภาพ</p></article>
 <article class="tile"><span class="status s-plan">วางแผนปี 2027 · L4</span><h3>ตารางภาษีภาษา SEA</h3><p>ตารางที่อัปเดตทุกครั้งที่มีโมเดลแบบเปิดตัวใหม่ ว่าภาษาไทย เวียดนาม เขมร และภาษาอื่นต้องจ่ายเท่าไร</p></article>
@@ -507,8 +508,8 @@ a:hover .ar,a:focus-visible .ar,.tile:hover .ar{transform:translateX(3px)}
 <div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">เครื่องมือและข้อมูล</p><h2 class="big">ใช้สิ่งที่เราใช้</h2></div></div>
 <div class="grid g3">
-<a class="tile" href="https://joessattes.github.io/ai-model-explorer/"><span class="tag">เว็บทูล</span><h3>AI Model Explorer</h3><p>วางชื่อโมเดลจาก Hugging Face ตัวไหนก็ได้ ดูโครงสร้าง หน่วยความจำ และภาษีภาษาได้ก่อนดาวน์โหลด รองรับไทย / อังกฤษ</p><span class="foot">เปิด Explorer<svg class="ar" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
-<a class="tile" href="https://pypi.org/project/ai-model-explorer/"><span class="tag">แพ็กเกจ Python</span><h3>ai-model-explorer</h3><span class="code">$ pip install ai-model-explorer</span><p>ตัวอ่านโมเดลและใบรับรองการตัดชุดเดียวกัน เขียนสคริปต์ใช้กับโมเดลของคุณเองได้</p></a>
+<a class="tile" href="https://joessattes.github.io/ai-model-explorer/"><span class="tag">เว็บทูล</span><h3>AI Model Explorer</h3><p>วางชื่อโมเดลจาก Hugging Face ตัวไหนก็ได้ ดูโครงสร้าง หน่วยความจำ ภาษีภาษา และวิธีเสิร์ฟด้วย vLLM หรือ vLLM-Omni ได้ก่อนดาวน์โหลด รองรับไทย / อังกฤษ</p><span class="foot">เปิด Explorer<svg class="ar" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+<a class="tile" href="https://pypi.org/project/ai-model-explorer/"><span class="tag">แพ็กเกจ Python</span><h3>ai-model-explorer</h3><span class="code">$ pip install ai-model-explorer</span><p>ตัวอ่านโมเดล ใบรับรองการตัด และแผนเสิร์ฟชุดเดียวกัน เขียนสคริปต์ใช้กับโมเดลของคุณเองได้</p></a>
 <a class="tile" href="https://huggingface.co/JoesSattes"><span class="tag">ข้อมูลเปิด</span><h3>ชุดข้อมูล 3 ชุดบน Hugging Face</h3><p>สำมะโน Hub คลังข้อความ และภาษีคำศัพท์รายโมเดล โหลดใช้ได้ทันที</p><span class="foot">ดูชุดข้อมูล<svg class="ar" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
 </div>
 </div>
@@ -532,7 +533,7 @@ a:hover .ar,a:focus-visible .ar,.tile:hover .ar{transform:translateX(3px)}
 <div class="ev-body">
 <p class="ev-meta mono"><span class="ev-event">SIAM INFERENCE THAILAND · ทอล์ก</span><span class="ev-when">พฤ. 3 ธ.ค. 2026 · 17:00–21:00 · Cleverse พระราม 9 และออนไลน์</span></p>
 <h3>Pass the Pointer, Not the Payload: Serving Any-to-Any Models at Scale</h3>
-<p>stage graph และ OmniConnector ของ vLLM-Omni พร้อมเดโม Model Explorer สด เข้าร่วมฟรี ทั้งที่งานและออนไลน์</p>
+<p>ขนาดบอกว่า stage ควรอยู่ที่ไหน จำนวนรอบบอกว่าใครรอใคร ใน Qwen3-Omni ตัว Talker มี weight แค่ 9% แต่วน decode มากกว่า Thinker 3.6 เท่า พร้อมเดโม Serve plan ตัวใหม่ใน AI Model Explorer สด ๆ เข้าร่วมฟรี ทั้งที่งานและออนไลน์</p>
 <p class="ev-credit">ขอบคุณคุณ Natdhanai Praneenatthavee (Founder, Siam Inference) สำหรับคำเชิญและโอกาสครั้งนี้</p>
 <span class="ev-link">หน้างาน<svg class="ar" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
 </div>

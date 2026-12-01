@@ -488,6 +488,7 @@ a:hover .ar,a:focus-visible .ar,.tile:hover .ar{transform:translateX(3px)}
 <div class="grid g3">
 <article class="tile"><span class="status s-active">ACTIVE · L2 · L4</span><h3>The Vocabulary Tax</h3><p>Remove vocabulary rows a user's languages never need, with a certificate that bounds the cost before you ship.</p></article>
 <article class="tile"><span class="status s-active">ACTIVE · L1</span><h3>Hub Census</h3><p>The architecture of 12,974 public models, read from manifests alone and released as open data.</p></article>
+<article class="tile"><span class="status s-active">ACTIVE · L1 · L2</span><h3>Serve plan: from anatomy to serving</h3><p>Read a model's weights and plan how to serve it: the vLLM or vLLM-Omni stages it splits into, what crosses each edge and how many bytes, where each stage sits on the GPUs, and which stage everyone waits on. Looped models such as NVIDIA Dory included.</p></article>
 <article class="tile"><span class="status s-prog">IN PROGRESS · L2 · L3</span><h3>Optimized multimodal on-app AI for HCI</h3><p>A multimodal model compressed to run entirely inside an app for Thai, English and Chinese users. It is the base for our human–AI interaction studies.</p></article>
 <article class="tile"><span class="status s-plan">PLANNED 2027 · L3</span><h3>Living with on-device AI</h3><p>How people use, trust, correct and stop an assistant that keeps their data on the device, through text, voice and images.</p></article>
 <article class="tile"><span class="status s-plan">PLANNED 2027 · L4</span><h3>SEA language tax table</h3><p>A table that updates with every new open model: what Thai, Vietnamese, Khmer and others pay.</p></article>
@@ -507,8 +508,8 @@ a:hover .ar,a:focus-visible .ar,.tile:hover .ar{transform:translateX(3px)}
 <div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">Tools &amp; data</p><h2 class="big">Use what we use</h2></div></div>
 <div class="grid g3">
-<a class="tile" href="https://joessattes.github.io/ai-model-explorer/"><span class="tag">WEB TOOL</span><h3>AI Model Explorer</h3><p>Paste any Hugging Face model. See its architecture, memory and language tax before you download it. TH / EN.</p><span class="foot">Open the Explorer<svg class="ar" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
-<a class="tile" href="https://pypi.org/project/ai-model-explorer/"><span class="tag">PYTHON PACKAGE</span><h3>ai-model-explorer</h3><span class="code">$ pip install ai-model-explorer</span><p>The same readers and the trim certificate, scriptable for your own models.</p></a>
+<a class="tile" href="https://joessattes.github.io/ai-model-explorer/"><span class="tag">WEB TOOL</span><h3>AI Model Explorer</h3><p>Paste any Hugging Face model. See its architecture, memory, language tax and how to serve it with vLLM or vLLM-Omni, before you download it. TH / EN.</p><span class="foot">Open the Explorer<svg class="ar" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+<a class="tile" href="https://pypi.org/project/ai-model-explorer/"><span class="tag">PYTHON PACKAGE</span><h3>ai-model-explorer</h3><span class="code">$ pip install ai-model-explorer</span><p>The same readers, the trim certificate and the serve plan, scriptable for your own models.</p></a>
 <a class="tile" href="https://huggingface.co/JoesSattes"><span class="tag">OPEN DATA</span><h3>3 datasets on Hugging Face</h3><p>The Hub census, its corpus and the per-model vocabulary tax, ready to load.</p><span class="foot">Browse the data<svg class="ar" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
 </div>
 </div>
@@ -532,7 +533,7 @@ a:hover .ar,a:focus-visible .ar,.tile:hover .ar{transform:translateX(3px)}
 <div class="ev-body">
 <p class="ev-meta mono"><span class="ev-event">SIAM INFERENCE THAILAND · TALK</span><span class="ev-when">Thu 3 Dec 2026 · 17:00–21:00 · Cleverse, Rama 9 and online</span></p>
 <h3>Pass the Pointer, Not the Payload: Serving Any-to-Any Models at Scale</h3>
-<p>vLLM-Omni stage graphs and OmniConnector, with a live Model Explorer demo. Free to attend, onsite or online.</p>
+<p>Size decides where a stage sits; loop count decides who waits. In Qwen3-Omni the Talker holds 9% of the weights yet runs 3.6× the decode steps of the Thinker. With a live demo of the new Serve plan in AI Model Explorer. Free to attend, onsite or online.</p>
 <p class="ev-credit">Thank you, K. Natdhanai Praneenatthavee (Founder, Siam Inference), for the invitation and the opportunity.</p>
 <span class="ev-link">Event page<svg class="ar" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
 </div>
